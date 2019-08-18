@@ -1,4 +1,4 @@
-The library aims to provide simple yet flexible framework to work with OpenGL shader effects in a LibGDX application.
+The library aims to provide simple yet flexible framework to work with post-processing OpenGL shader effects in a LibGDX application.
 On top of it, there is a bunch of most common out-of-the-box effects included in the library. So it would be nice and simple to pick up the library and start using it straight away, as well as have these effects as a good reference to create your own ones.
 
 ## General usage workflow
