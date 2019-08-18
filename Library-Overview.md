@@ -24,7 +24,7 @@ The main class of the library. Does scene off-screen capture and applies _Filter
 A _Manager_ maintains post-processing _Filter_ queue, so all the required _Filters_ should be added the _Manager_ in order to be applied to the scene.
 
 ## Implementation specifics
-There is a collection of things that important to know about before you start using the library code.
+There is a collection of things that is important to know about before you start using the library code.
 
 #### Custom frame buffer
 The library impose you to use [`FboWrapper`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/gl/framebuffer/FboWrapper.java) class over regular `FrameBuffer` whenever you need to deal with the off-screen rendering during capturing or applying effects chain stages. Please read about `FboWrapper` justification on [this page](Why-FboWrapper?).
