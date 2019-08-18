@@ -2,7 +2,7 @@ The library aims to provide simple yet flexible framework to work with post-proc
 On top of it, there is a bunch of most common out-of-the-box effects included in the library. So it would be nice and simple to pick up the library and start using it straight away, as well as have these effects as a good reference to create your own ones.
 
 ## General usage workflow
-1. You create and configure required _Effects_ and add them to a _Manager_.
+1. Create and configure required _Effects_ and add them to a _Manager_.
 2. Inside your render code this happens:
     1. The _Manager_ starts capturing into an off-screen buffer.
     2. You render your scene.
