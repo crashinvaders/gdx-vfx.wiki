@@ -1,5 +1,22 @@
 Instead of regular LibGDX's `FrameBuffer` the library uses it's own `FboWrapper` to extend functionality and provide extra state management.
 
+If you're looking for the reasons this library uses `FboWrapper`, skip to the [justification section](#why).
+
+# Implementation issues
+Since `FboWrapper` directly messes up with OpenGL state and may be considered as unintended behavior by LibGDX, there are number of hacks that let it achieve required goals. Thus, you should be aware of the next things:
+
+## 1. Do not mix `FboWrapper` and `FrameBuffer` usages
+Because `FboWrapper` internally manages global OpenGL state, do not use `FrameBuffer` as it will most likely lead to ugly bugs. The rule of thumb is to use `FboWrapper` over `FrameBuffer` always when:
+- Between `FboWrapper` begin/ends calls.
+- Between `PostProcessorManager` begin/end.
+- Inside `PostProcessorEffect` and `PostProcessorFilter` classes.
+
+## 2. Direct OpenGL state request calls
+To track previous bound frame buffer and viewport, `FboWrapper` should have a way to query it somewhere.
+At the moment LibGDX doesn't hold the reference to the currently bound frame buffer object or viewport state. So in order to get these values, we should make a direct OpenGL state request calls.
+
+Now here's the deal, OpenGL requests are considered slow and they stall the rendering pipeline. There are many discussions on how this impacts the performance, but for now this seems to be the only solution. This is a trade of, so we give up some performance to have a better production code. Maybe once LibGDX revisit the situation around local OpenGL state management, the way this library deals with these requests may be changed...
+
 # Why FboWrapper?
 The library implies strict requirement to use `FboWrapper` over regular `FrameBuffer` whenever you deal with the `gdx-vfx` code and there are number of reasons for that decision:
 
@@ -105,18 +122,3 @@ void render() {
 ```
 ## 3. Extra state values
 There are extra fields in `FboWrapper` class that hold additional state. They've added for the matter of convenience and some are publicly exposed through getters/setters (e.g. `FboWrapper.bufferNesting`, `FboWrapper#drawing`, etc).
-
-# Implementation issues
-Since `FboWrapper` directly messes up with OpenGL state and may be considered as unintended behavior by LibGDX, there are number of hacks that let it achieve required goals. Thus, you should be aware of the next things:
-
-## 1. Do not mix `FboWrapper` and `FrameBuffer` usages
-Because `FboWrapper` internally manages global OpenGL state, do not use `FrameBuffer` as it will most likely lead to ugly bugs. The rule of thumb is to use `FboWrapper` over `FrameBuffer` always when:
-- Between `FboWrapper` begin/ends calls.
-- Between `PostProcessorManager` begin/end.
-- Inside `PostProcessorEffect` and `PostProcessorFilter` classes.
-
-## 2. Direct OpenGL state request calls
-To track previous bound frame buffer and viewport, `FboWrapper` should have a way to query it somewhere.
-At the moment LibGDX doesn't hold the reference to the currently bound frame buffer object or viewport state. So in order to get these values, we should make a direct OpenGL state request calls.
-
-Now here's the deal, OpenGL requests are considered slow and they stall the rendering pipeline. There are many discussions on how this impacts the performance, but for now this seems to be the only solution. This is a trade of, so we give up some performance to have a better production code. Maybe once LibGDX revisit the situation around local OpenGL state management, the way this library deals with these requests may be changed...
