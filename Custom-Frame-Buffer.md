@@ -1,6 +1,6 @@
 Instead of regular LibGDX's `FrameBuffer` the library uses it's own `FboWrapper` to extend functionality and provide extra state management.
 
-If you're looking for the reasons this library uses `FboWrapper`, skip to the [justification section](#why).
+If you're looking for the reasons this library uses `FboWrapper`, skip to the [justification section](#why-fbowrapper).
 
 # Implementation issues
 Since `FboWrapper` directly messes up with OpenGL state and may be considered as unintended behavior by LibGDX, there are number of hacks that let it achieve required goals. Thus, you should be aware of the next things:
