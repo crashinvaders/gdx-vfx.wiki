@@ -14,21 +14,21 @@ On top of it, there is a bunch of most common out-of-the-box effects included in
 ## Library architecture
 There are 3 core building blocks in the library's code that help to organize the structure.
 
-#### 1. [`PostProcessorFilter`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/PostProcessorFilter.java) aka _Filter_
+#### 1. [`VfxFilter`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/VfxFilter.java) aka _Filter_
 
 Serves as a shader effect wrapper. Sort of an interface between GLSL code and Java.
 Main purpose is to create and manage shader's state, update uniforms, bind textures, expose getters/setters to the Effect classes, etc...
 
 _Filters_ usually implement a singe-pass shader effect. It can be reused in composition with other _Filters_ to create complicated _Effects_ (e.g. [`BloomEffect`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/effects/src/com/crashinvaders/vfx/effects/BloomEffect.java) mix three different _Filters_ together). 
 
-#### 2. [`PostProcessorEffect`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/PostProcessorEffect.java) aka _Effect_
+#### 2. [`VfxEffect`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/VfxEffect.java) aka _Effect_
 
 Is a high level controller over the effect.
 Doesn't directly deal with shaders, but does this through _Effect_ classes by managing their instances internally.
 
 An _Effect_ may compose multiple _Filters_ to compose them together to achieve complex result.
 
-#### 3. [`PostProcessorManager`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/PostProcessorManager.java) aka _Manager_
+#### 3. [`VfxManager`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/VfxManager.java) aka _Manager_
 
 The main class of the library. Does scene off-screen capture and applies _Filters_ to it.
 A _Manager_ maintains post-processing _Filter_ queue, so all the required _Filters_ should be added the _Manager_ in order to be applied to the scene.
@@ -36,8 +36,8 @@ A _Manager_ maintains post-processing _Filter_ queue, so all the required _Filte
 ## Implementation specifics
 There is a collection of things that is important to know about before you start using the library code.
 
-#### Custom frame buffer
-The library impose you to use [`FboWrapper`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/gl/framebuffer/FboWrapper.java) class over regular `FrameBuffer` whenever you need to deal with the off-screen rendering during capturing or applying effects chain stages. Please read about `FboWrapper` justification on [this page](Custom-Frame-Buffer).
+#### VFX frame buffer
+The library impose you to use [`VfxFrameBuffer`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/gl/framebuffer/VfxFrameBuffer.java) class over regular `FrameBuffer` whenever you need to deal with the off-screen rendering during capturing or applying effects chain stages. Please read about `VfxFrameBuffer` justification on [this page](VFX-Frame-Buffer).
 
 #### Ping-pong rendering
 As there is a chain of _Filters_ (can be break down to a chain of _Effects_) to be applied to the scene one after another, we use ping-pong buffer render approach. Ping-pong buffer basically stands for two buffers where one is used as an input (aka *src* buffer) for the effect and the other one as the buffer where we will render to (aka *dst* buffer). Once any _Filter_ is rendered, the ping-pong buffer should be swapped, so now the result will be held in the *src* buffer and ready to be used as an input for another filter.
@@ -45,7 +45,7 @@ As there is a chain of _Filters_ (can be break down to a chain of _Effects_) to 
 #### Resource disposal
 As we dealing with OpenGL related stuff, most of the library classes implement `Disposable` interface and shall be properly disposed when no longer needed.
 
-The important to note, that although a _Manager_ maintains a chain of _Effects_, it doesn't manage their life-cycle. Means you have to manually call `PostProcessorEffect#dispose()` when you no longer need it (e.g. application termination).
+The important to note, that although a _Manager_ maintains a chain of _Effects_, it doesn't manage their life-cycle. Means you have to manually call `VfxEffect#dispose()` when you no longer need it (e.g. application termination).
 
 You create _Effect_ instances outside of the _Manager_, add/remove them to the _Manager_ whenever you need them to participate in the effect chain, and you're responsible for disposing them yourself.
 
