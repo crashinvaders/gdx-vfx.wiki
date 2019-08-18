@@ -4,6 +4,6 @@
    * [[General Library Integration]]
    * [[GWT/HTML Library Integration]]
  * Use the Library
-   * [[Simple Example]]
-   * [[Scene2D Example]]
+   * [[Basic Example]]
+   * [[Scene2D]]
  * [[Custom Frame Buffer]]
