@@ -2,7 +2,7 @@ Instead of regular LibGDX's `FrameBuffer` the library uses it's own `FboWrapper`
 
 There are number of reasons for that decision:
 
-## Bound frame buffer state
+## Bound frame buffer track
 The first and the most important reason is to introduce the frame buffer binding stack management to the LibGDX context.
 
 The problem here is `FrameBuffer` doesn't support what happens to be nested buffer drawing, when we want to draw into frame buffer while we're already drawing into another one. The implementation of `FrameBuffer` is simple, you call `FrameBuffer#begin()` and it configures OpenGL's context to draw to the buffer. When you're done, you call `FrameBuffer#end()` and it switches OpenGL's context back to the default buffer (the screen buffer).
