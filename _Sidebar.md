@@ -1,5 +1,5 @@
 # Table of Contents
- * Library Overview
+ * [[Library Overview]]
  * Integration Guide
    * [[General Integration]]
    * [[GWT/HTML Integration]]
