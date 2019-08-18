@@ -1,6 +1,6 @@
 Instead of regular LibGDX's `FrameBuffer` the library uses it's own `VfxFrameBuffer` to extend standard functionality and provide extra state management.
 
-If you're wandering why this library uses `VfxFrameBuffer`, skip to the [justification section](#why-VfxFrameBuffer).
+If you're wondering why this library uses `VfxFrameBuffer`, skip to the [justification section](#why-VfxFrameBuffer).
 
 # Implementation issues
 Since `VfxFrameBuffer` directly messes up with OpenGL state and may be considered as unintended behavior by LibGDX, there are number of hacks that let it achieve required goals. Thus, you should be aware of the next things:
