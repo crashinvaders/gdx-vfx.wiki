@@ -3,7 +3,7 @@ Instead of regular LibGDX's `FrameBuffer` the library uses it's own `FboWrapper`
 # Why FboWrapper?
 The library implies strict requirement to use `FboWrapper` over regular `FrameBuffer` whenever you deal with the `gdx-vfx` code and there are number of reasons for that decision:
 
-## Bound frame buffer track
+## 1. Bound frame buffer track
 The first and primary reason is to introduce the bound frame buffer tracking to the LibGDX context.
 
 The problem here is `FrameBuffer` doesn't support what happens to be nested buffer drawing, when we want to draw into frame buffer while we're already drawing into another one. The implementation of `FrameBuffer` is simple, you call `FrameBuffer#begin()` and it configures OpenGL's context to draw to the buffer. When you're done, you call `FrameBuffer#end()` and it switches OpenGL's context back to the default buffer (the screen buffer).
@@ -48,7 +48,7 @@ void render() {
 
 But for now, from my experience there is no real need to maintain stack tracking solution, as the case illustrated above is rather a good indication of wrong rendering order and you most likely is doing something wrong. But I might be wrong about it and that's why we are in the beta now, right? The situation about this case is open for discussion.
 
-## Integration with batch renderers
+## 2. Integration with batch renderers
 
 When you bind a frame buffer, you most likely want to draw into it the same way as to the screen buffer. When you call `FrameBuffer#begin()` original implementation changes OpenGL viewport to match its size. Which is good, but in order to draw to a proper portion of the screen, you also should update your batch projection matrices.
 
@@ -103,3 +103,20 @@ void render() {
     batch.end();
 }
 ```
+## 3. Extra state values
+There are extra fields in `FboWrapper` class that hold additional state. They've added for the matter of convenience and some are publicly exposed through getters/setters (e.g. `FboWrapper.bufferNesting`, `FboWrapper#drawing`, etc).
+
+# Implementation issues
+Since `FboWrapper` directly messes up with OpenGL state and may be considered as unintended behavior by LibGDX, there are number of hacks that let it achieve required goals. Thus, you should be aware of the next things:
+
+## 1. Do not mix `FboWrapper` and `FrameBuffer` usages
+Because `FboWrapper` internally manages global OpenGL state, do not use `FrameBuffer` as it will most likely lead to ugly bugs. The rule of thumb is to use `FboWrapper` over `FrameBuffer` always when:
+- Between `FboWrapper` begin/ends calls.
+- Between `PostProcessorManager` begin/end.
+- Inside `PostProcessorEffect` and `PostProcessorFilter` classes.
+
+## 2. Direct OpenGL state request calls
+To track previous bound frame buffer and viewport, `FboWrapper` should have a way to query it somewhere.
+At the moment LibGDX doesn't hold the reference to the currently bound frame buffer object or viewport state. So in order to get these values, we should make a direct OpenGL state request calls.
+
+Now here's the deal, OpenGL requests are considered slow and they stall the rendering pipeline. There are many discussions on how this impacts the performance, but for now this seems to be the only solution. This is a trade of, so we give up some performance to have a better production code. Maybe once LibGDX revisit the situation around local OpenGL state management, the way this library deals with these requests may be changed...
