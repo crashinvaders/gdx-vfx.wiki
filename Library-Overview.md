@@ -48,3 +48,8 @@ As we dealing with OpenGL related stuff, most of the library classes implement `
 The important to note, that although a _Manager_ maintains a chain of _Effects_, it doesn't manage their life-cycle. Means you have to manually call `PostProcessorEffect#dispose()` when you no longer need it (e.g. application termination).
 
 You create _Effect_ instances outside of the _Manager_, add/remove them to the _Manager_ whenever you need them to participate in the effect chain, and you're responsible for disposing them yourself.
+
+#### Custom OpenGL calls
+The library relies on extended set of OpenGL functions, that are not yet available/implemented for the official LibGDX backends. Thus `VfxGlExtension` interface is introduced. Different implementations help to maintain cross-platform support. However the same implementation is shared among almost all the backends - `DefaultVfxGlExtension`, except for GWT backend we use `GwtVfxGlExtension` due to WebGL specifics.
+
+At runtime current`VfxGlExtension` instance is available through `VfxGLUtils#glExtension`.
