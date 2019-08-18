@@ -9,7 +9,7 @@ On top of it, there is a bunch of most common out-of-the-box effects included in
     3. The _Manager_ stops capturing into an off-screen buffer.
     4. The _Manager_ applies _Effect_ chain to the captured result.
     5. The _Manager_ renders the result into the screen or another frame buffer (if you specify one).
-3. When no longer needed, you should dispose the _Manager_ and all the _Effects_. Please read notes about this stage [here](#resource-disposal).
+3. When no longer needed, you should dispose the _Manager_ and all the _Effects_. Please read the notes about this stage [here](#resource-disposal).
 
 ## Library architecture
 There are 3 core building blocks in the library's code that help to organize the structure.
