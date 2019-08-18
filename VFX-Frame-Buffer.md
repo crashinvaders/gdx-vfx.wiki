@@ -18,7 +18,7 @@ At the moment LibGDX doesn't hold the reference to the currently bound frame buf
 Now here's the deal, OpenGL requests are considered slow and they stall the rendering pipeline. There are many discussions on how this impacts the performance, but for now this seems to be the only solution. This is a trade of, so we give up some performance to have a better production code. Maybe once LibGDX revisit the situation around local OpenGL state management, the way this library deals with these requests may be changed...
 
 # Why VfxFrameBuffer?
-The library implies strict requirement to use `VfxFrameBuffer` over regular `FrameBuffer` whenever you deal with the `gdx-vfx` code and there are number of reasons for that decision:
+The library implies strict requirement to use `VfxFrameBuffer` over regular `FrameBuffer` whenever you deal with the `gdx-vfx` code. So why use custom implementation? Well, there are number of reasons for that decision:
 
 ## 1. Bound frame buffer track
 The first and primary reason is to introduce the bound frame buffer tracking to the LibGDX context.
