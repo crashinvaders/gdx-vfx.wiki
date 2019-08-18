@@ -19,7 +19,7 @@ void draw(float delta) {
 }
 ```
 
-## 2. Apply effects to the specific `Actor`.
+## 2. Apply effects to the specific `Actor`
 This one is a bit more complicated as you cannot intercept specific `Actor`'s render method to capture rendering and apply effects, unless you wrap it into a parent `Group` and override `Group#render()` to put required `gdx-vfx` code here.
 
 For the sake of this case the library is supplied with a couple of extra classes to deal with Scene2D.
