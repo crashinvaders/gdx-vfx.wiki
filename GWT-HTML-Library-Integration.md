@@ -4,7 +4,7 @@ The library uses extended set of OpenGL functions, that is not implemented for t
 `gdx-vfx-gwt.jar` should be added as a dependency to the GWT module.
 
 ### B. Activate GWT specific library code
-Call `GwtGLExtCalls.initialize();` prior any library usage. The code best to be placed in a GWT module launcher class (the one that extends `GwtApplication`).
+Call `GwtVfxGlExtension.initialize();` prior any library usage. The code best to be placed in a GWT module launcher class (the one that extends `GwtApplication`).
 
 For example:
 ```java
