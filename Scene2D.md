@@ -36,6 +36,8 @@ If you're going for precise pixel rendering, you should consider wrapping `VfxWi
 
 If that sounds a bit confusing, just consider always wrapping `VfxWidgetGroup` with `IntegerRoundFillContainer` and you're good to go.
 
+**IMPORTANT NOTE:** Please keep in mind, due to the current implementation `VfxManager` will render into the frame buffer with the size of `VfxWidgetGroup`. Which is not always matches the real screen resolution (e.g. if you use `Viewport` with pixel density different from the screen size).
+
 #### Code example
 
 Let's have look at a simple setup, where we want to have two `Group`s, where `gdx-vfx` effects will be applied only to the one of those.
