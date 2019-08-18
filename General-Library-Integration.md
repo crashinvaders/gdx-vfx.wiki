@@ -16,9 +16,9 @@ allprojects {
 Add the dependency:
 ```gradle
 dependencies {
-	// ...
-    	implementation 'com.github.crashinvaders.gdx-vfx:core:0.2'
-    	implementation 'com.github.crashinvaders.gdx-vfx:effects:0.2'
+    // ...
+    implementation 'com.github.crashinvaders.gdx-vfx:core:0.2'
+    implementation 'com.github.crashinvaders.gdx-vfx:effects:0.2'
 }
 ```
 	
@@ -55,8 +55,8 @@ repositories {
 
 dependencies {
     // ...
-    compile "com.crashinvaders.vfx:gdx-vfx-core:0.+"
-    compile "com.crashinvaders.vfx:gdx-vfx-effects:0.+"
+    implementation "com.crashinvaders.vfx:gdx-vfx-core:0.+"
+    implementation "com.crashinvaders.vfx:gdx-vfx-effects:0.+"
 }
 ```
 </details>
