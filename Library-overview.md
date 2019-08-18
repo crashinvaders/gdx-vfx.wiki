@@ -17,9 +17,9 @@ There are 3 core building blocks in the library's code that help to organize the
 #### 1. [`VfxFilter`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/VfxFilter.java) aka _Filter_
 
 Serves as a shader effect wrapper. Sort of an interface between GLSL code and Java.
-Main purpose is to create and manage shader's state, update uniforms, bind textures, expose getters/setters to the Effect classes, etc...
+Main purpose is to create and manage shader's state, update uniforms, bind textures, expose getters/setters to the _Effect_ classes, etc...
 
-_Filters_ usually implement a singe-pass shader effect. It can be reused in composition with other _Filters_ to create complicated _Effects_ (e.g. [`BloomEffect`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/effects/src/com/crashinvaders/vfx/effects/BloomEffect.java) mix three different _Filters_ together). 
+A _Filter_ usually implements a singe-pass shader effect. It can be reused in composition with other _Filters_ to create complicated _Effects_ (e.g. [`BloomEffect`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/effects/src/com/crashinvaders/vfx/effects/BloomEffect.java) mix three different _Filters_ together). 
 
 #### 2. [`VfxEffect`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/VfxEffect.java) aka _Effect_
 
