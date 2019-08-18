@@ -2,7 +2,7 @@ The library aims to provide simple yet flexible framework to work with post-proc
 On top of it, there is a bunch of most common out-of-the-box effects included in the library. So it would be nice and simple to pick up the library and start using it straight away, as well as have these effects as a good reference to create your own ones.
 
 ## Library architecture
-There are 3 core building blocks in the library's code, that help to organize the structure.
+There are 3 core building blocks in the library's code that help to organize the structure.
 
 #### 1. [`PostProcessorFilter`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/PostProcessorFilter.java) aka _Filter_
 
