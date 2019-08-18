@@ -3,4 +3,4 @@
  * Integration Guide
    * [[General Integration]]
    * [[GWT/HTML Integration]]
- * [[Custom Frame Buffer?]]
+ * [[Custom Frame Buffer]]
