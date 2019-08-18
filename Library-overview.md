@@ -24,9 +24,9 @@ A _Filter_ usually implements a singe-pass shader effect. It can be reused in co
 #### 2. [`VfxEffect`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/VfxEffect.java) aka _Effect_
 
 Is a high level controller over the effect.
-Doesn't directly deal with shaders, but does this through _Effect_ classes by managing their instances internally.
+Doesn't directly deal with shaders, but does this through _Filter_ classes by managing their instances internally.
 
-An _Effect_ may compose multiple _Filters_ to compose them together to achieve complex result.
+An _Effect_ may have multiple _Filters_ to compose them together to achieve complex result.
 
 #### 3. [`VfxManager`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/VfxManager.java) aka _Manager_
 
