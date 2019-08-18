@@ -6,4 +6,4 @@
  * Use the Library
    * [[Basic Example]]
    * [[Scene2D]]
- * [[Custom Frame Buffer]]
+ * [[VFX Frame Buffer]]
