@@ -1,6 +1,9 @@
 # Table of Contents
- * [[Library Overview]]
- * Integration Guide
-   * [[General Integration]]
-   * [[GWT/HTML Integration]]
- * [[Custom Frame Buffer]]
+ * [[Library overview]]
+ * Connect the library
+   * [[General library integration]]
+   * [[GWT/HTML library integration]]
+ * Use the library
+   * [[Simple example]]
+   * [[Scene2D example]]
+ * [[Custom frame buffer]]
