@@ -27,12 +27,12 @@ void render() {
 
 For the library like this, the problem is essential, as there are multiple isolated off-screen rendering stages, which are not aware of each other and need to bind/unbind their own frame buffers anytime.
 
-To solve this, there should be some global context management code introduced to keep track of the stack of bound frame buffers. And that's why all the `FrameBuffer`s were wrapped into `FboWrapper`s for the library, to properly manage that state.
+To solve this, there should be some global context management introduced to keep track of the stack of bound frame buffers. And that's why all the `FrameBuffer`s were wrapped into `FboWrapper`s for the library, to properly manage that state.
 
 #### Current bound buffer tracking implementation.
-For now there is no proper bound stack tracking implementation, but rather less reliable and simplified approach is used.
+For now there is no proper stack tracking implementation, but rather less reliable and simplified approach is used.
 
-When you call `FboWrapper#begin()`, it remembers the previously bound frame buffer ID and restores it upon `FboWrapper.end()` call. This approach works for the most of the cases where there is properly organized structure of frame buffers and begin/end calls happens in order for the buffers and never collide with each other. But this solution falls apart when begin/end calls get mixed and collide. Here's an example:
+When you call `FboWrapper#begin()`, it remembers the previously bound frame buffer ID and restores it upon `FboWrapper.end()` call. This approach works for the most of the cases where there is properly organized structure of frame buffers and begin/end calls happen in order. But this solution falls apart when begin/end calls get mixed and collide. Here's an example:
 
 ```java
 FrameBuffer buffer0, buffer1;
