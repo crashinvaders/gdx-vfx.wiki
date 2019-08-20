@@ -1,15 +1,22 @@
 There are various ways the library can be included into the project. They have different pros and cons and sorted by the convenience.
 
 ### A. Maven dependency
-The library currently is in beta, thus it's not available as a public release on Maven Central. But with help of [JitPack](https://jitpack.io/#crashinvaders/gdx-vfx) we still can reference the library as a maven dependency.
+The library's stable releases are available through maven central repo.
 
 Add it in your root build.gradle at the end of repositories:
 ```gradle
 allprojects {
     repositories {
-        // ...
-        maven { url 'https://jitpack.io' }
+        mavenCentral()
     }
+}
+```
+
+Add the dependency:
+```gradle
+dependencies {
+    implementation 'com.crashinvaders.vfx:gdx-vfx-core:0.4.0'
+    implementation 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.0'
 }
 ```
 
