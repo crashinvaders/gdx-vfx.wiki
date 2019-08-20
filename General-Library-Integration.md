@@ -12,20 +12,11 @@ allprojects {
 }
 ```
 
-Add the dependency:
+Add the dependencies:
 ```gradle
 dependencies {
     implementation 'com.crashinvaders.vfx:gdx-vfx-core:0.4.0'
-    implementation 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.0'
-}
-```
-
-Add the dependency:
-```gradle
-dependencies {
-    // ...
-    implementation 'com.github.crashinvaders.gdx-vfx:core:0.2'
-    implementation 'com.github.crashinvaders.gdx-vfx:effects:0.2'
+    implementation 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.0'    // Optional, if you need standard filter/effects.
 }
 ```
 	
