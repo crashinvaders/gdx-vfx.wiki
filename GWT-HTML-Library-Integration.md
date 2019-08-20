@@ -9,7 +9,22 @@ dependencies {
 }
 ```
 
-### B. Activate GWT specific library code
+### B. Update your GWT configuration
+
+Add these lines to your `GdxDefinition.gwt.xml` file:
+```xml
+<module ...>
+
+    <!-- ... -->
+
+    <inherits name='com.crashinvaders.vfx.GdxVfxCore' />
+    <inherits name='com.crashinvaders.vfx.GdxVfxEffects' />   <!-- Optional, in case you use "gdx-vfx-effects" module -->
+    <inherits name='com.crashinvaders.vfx.GdxVfxGwt' />
+
+</module>
+```
+
+### C. Activate GWT specific library code
 Call `GwtVfxGlExtension.initialize();` prior any library usage. The code best to be placed in a GWT module launcher class (the one that extends `GwtApplication`).
 
 For example:
