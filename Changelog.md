@@ -1,0 +1,1 @@
+Changelog will be available once library comes out of Beta stage (starting from `1.0.0` version). Till then, if there are any important breaking changes, they will be mentioned in the description section under the respective [release](https://github.com/crashinvaders/gdx-vfx/releases).
