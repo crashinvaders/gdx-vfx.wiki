@@ -19,3 +19,4 @@ There are couple of requirements for the effect submission, please make sure you
  1. The effect code structure should follow the _Filter_/_Effect_ approach as described on this page.
  2. The effect should be tested and compatible with all the official LibGDX backends (including iOS and HTML ones). If you are limited on testing options and cannot validate the code for all the platforms - it's OK, you still can create PR and the code will be tested/refined by the maintainers prior being accepted.
  3. The effect should have common general usage to have a good justification to be included in the library's built-in effect package.
+ 4. Code style matches [the official LibGDX requirements](https://libgdx.badlogicgames.com/documentation/hacking/Contributing.html#code-style) (_Library's own formatter will be introduced later_).
