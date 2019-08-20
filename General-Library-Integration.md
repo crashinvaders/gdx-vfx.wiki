@@ -3,7 +3,7 @@ There are various ways the library can be included into the project. They have d
 ### A. Maven dependency
 The library's stable releases are available through maven central repo.
 
-Add it in your root build.gradle at the end of repositories:
+Add it in your root `build.gradle` at the end of repositories:
 ```gradle
 allprojects {
     repositories {
