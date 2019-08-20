@@ -7,7 +7,7 @@ Any contribution to the _Effect_/_Filter_ collection is highly appreciated.
 Here are the different ways to support the project:
 
 ### Request for specific effect
-If you feel that some common post-processing effect is missing in the library package, then you're welcome to put your request in form of a new (Issue)[https://github.com/crashinvaders/gdx-vfx/issues]. But please before submitting one, do a quick check and make sure there are no duplicate tickets on that topic.
+If you feel that some common post-processing effect is missing in the library package, then you're welcome to put your request in form of a new [Issue](https://github.com/crashinvaders/gdx-vfx/issues). But please before submitting one, do a quick check and make sure there are no duplicate tickets on that topic.
 
 Please add `[EFFECT REQUEST]` prefix to the issue's title.
 
