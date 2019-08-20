@@ -1,4 +1,8 @@
-### Welcome to the *gdx-vfx* wiki!
+![Logo](https://i.imgur.com/4nr6dsF.png)
+
+#
+
+### Welcome!
 
 If you're are new to the library, it's best to read [[Library Overview]] page.
 
