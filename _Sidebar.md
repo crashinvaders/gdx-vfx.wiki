@@ -8,3 +8,4 @@
    * [[Scene2D]]
  * [[VFX Frame Buffer]]
  * [[Built-in Effects]]
+ * [[Changelog]]
