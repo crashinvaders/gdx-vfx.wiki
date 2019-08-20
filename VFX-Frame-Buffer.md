@@ -12,7 +12,7 @@ Because `VfxFrameBuffer` internally manages global OpenGL state, do not use `Fra
 - Inside `VfxEffect` and `VfxFilter` classes.
 
 ## 2. Direct OpenGL state request calls
-To track previous bound frame buffer and viewport, `VfxFrameBuffer` should have a way to query it somewhere.
+To track previously bound frame buffer and viewport, `VfxFrameBuffer` should have a way to query it somewhere.
 At the moment LibGDX doesn't hold the reference to the currently bound frame buffer object or viewport state. So in order to get these values, we should make a direct OpenGL state request calls.
 
 Now here's the deal, OpenGL requests are considered slow and they stall the rendering pipeline. There are many discussions on how this impacts the performance, but for now this seems to be the only solution. This is a trade of, so we give up some performance to have a better production code. Maybe once LibGDX revisit the situation around local OpenGL state management, the way this library deals with these requests may be changed...
