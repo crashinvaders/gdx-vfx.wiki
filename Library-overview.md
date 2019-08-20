@@ -42,7 +42,7 @@ A _Manager_ maintains post-processing _Filter_ queue, so all the required _Filte
 There is a collection of things that is important to know about before you start using the library code.
 
 #### VFX frame buffer
-The library impose you to use [`VfxFrameBuffer`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/gl/framebuffer/VfxFrameBuffer.java) class over regular `FrameBuffer` whenever you need to deal with the off-screen rendering during capturing or applying effects chain stages. Please read about `VfxFrameBuffer` justification on [this page](VFX-Frame-Buffer).
+The library impose you to use [`VfxFrameBuffer`](https://github.com/crashinvaders/gdx-vfx/blob/master/gdx-vfx/core/src/com/crashinvaders/vfx/framebuffer/VfxFrameBuffer.java) class over regular `FrameBuffer` whenever you need to deal with the off-screen rendering during capturing or applying effects chain stages. Please read about `VfxFrameBuffer` justification on [this page](VFX-Frame-Buffer).
 
 #### Ping-pong rendering
 As there is a chain of _Filters_ (can be break down to a chain of _Effects_) to be applied to the scene one after another, we use ping-pong buffer render approach. Ping-pong buffer basically stands for two buffers where one is used as an input (aka *src* buffer) for the effect and the other one as the buffer where we will render to (aka *dst* buffer). Once any _Filter_ is rendered, the ping-pong buffer should be swapped, so now the result will be held in the *src* buffer and ready to be used as an input for another filter.
