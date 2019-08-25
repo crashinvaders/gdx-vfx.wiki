@@ -15,8 +15,8 @@ allprojects {
 Add the dependencies:
 ```gradle
 dependencies {
-    implementation 'com.crashinvaders.vfx:gdx-vfx-core:0.4.0'
-    implementation 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.0'    // Optional, if you need standard filter/effects.
+    api 'com.crashinvaders.vfx:gdx-vfx-core:0.4.0'
+    api 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.0'    // Optional, if you need standard filter/effects.
 }
 ```
 	
@@ -28,7 +28,7 @@ _/core/build.gradle_:
 ```gradle
 dependencies {
     // ...
-    compile fileTree(dir: 'libs', include: ['*.jar'])
+    api fileTree(dir: 'libs', include: ['*.jar'])
 }
 ```
 
@@ -53,8 +53,8 @@ repositories {
 
 dependencies {
     // ...
-    implementation "com.crashinvaders.vfx:gdx-vfx-core:0.+"
-    implementation "com.crashinvaders.vfx:gdx-vfx-effects:0.+"
+    api "com.crashinvaders.vfx:gdx-vfx-core:0.+"
+    api "com.crashinvaders.vfx:gdx-vfx-effects:0.+"
 }
 ```
 </details>
