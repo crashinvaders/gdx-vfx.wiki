@@ -9,7 +9,7 @@ dependencies {
     implementation 'com.crashinvaders.vfx:gdx-vfx-gwt:0.4.0'
     implementation 'com.crashinvaders.vfx:gdx-vfx-gwt:0.4.0:sources'
 
-    // If you use "gdx-vfx-effects" library, don't forget to add this line.
+    // Optional, in case you use "gdx-vfx-effects" module.
     implementation 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.0:sources'
 }
 ```
@@ -23,8 +23,10 @@ Add these lines to your `GdxDefinition.gwt.xml` file:
     <!-- ... -->
 
     <inherits name='com.crashinvaders.vfx.GdxVfxCore' />
-    <inherits name='com.crashinvaders.vfx.GdxVfxEffects' />   <!-- Optional, in case you use "gdx-vfx-effects" module -->
     <inherits name='com.crashinvaders.vfx.GdxVfxGwt' />
+
+    <!-- Optional, in case you use "gdx-vfx-effects" module -->
+    <inherits name='com.crashinvaders.vfx.GdxVfxEffects' />
 
 </module>
 ```
