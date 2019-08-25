@@ -1,8 +1,8 @@
 The library uses extended set of OpenGL functions, that is not implemented for the official HTML/GWT LibGDX backend. In order to activate them for a GWT module, the specific method should be called prior any library usage.
 
-### A. Add extra GWT dependency
+### A. Add extra GWT dependencies
 
-Add it in your GWT module's `build.gradle`:
+Add to your GWT module's `build.gradle`:
 ```gradle
 dependencies {
     implementation 'com.crashinvaders.vfx:gdx-vfx-core:0.4.0:sources'
