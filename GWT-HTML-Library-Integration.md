@@ -5,7 +5,12 @@ The library uses extended set of OpenGL functions, that is not implemented for t
 Add it in your GWT module's `build.gradle`:
 ```gradle
 dependencies {
+    implementation 'com.crashinvaders.vfx:gdx-vfx-core:0.4.0:sources'
     implementation 'com.crashinvaders.vfx:gdx-vfx-gwt:0.4.0'
+    implementation 'com.crashinvaders.vfx:gdx-vfx-gwt:0.4.0:sources'
+
+    // If you use "gdx-vfx-effects" library, don't forget to add this line.
+    implementation 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.0:sources'
 }
 ```
 
