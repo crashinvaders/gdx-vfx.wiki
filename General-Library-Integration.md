@@ -15,8 +15,8 @@ allprojects {
 Add the dependencies:
 ```gradle
 dependencies {
-    api 'com.crashinvaders.vfx:gdx-vfx-core:0.4.1'
-    api 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.1'    // Optional, if you need standard filter/effects.
+    api 'com.crashinvaders.vfx:gdx-vfx-core:0.4.2'
+    api 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.2'    // Optional, if you need standard filter/effects.
 }
 ```
 	
