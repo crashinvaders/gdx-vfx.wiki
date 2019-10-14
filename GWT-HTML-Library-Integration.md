@@ -30,20 +30,3 @@ Add these lines to your `GdxDefinition.gwt.xml` file:
 
 </module>
 ```
-
-### C. Activate GWT specific library code
-Call `GwtVfxGlExtension.initialize();` prior any library usage. The code best to be placed in a GWT module launcher class (the one that extends `GwtApplication`).
-
-For example:
-```java
-public class GwtLauncher extends GwtApplication {
-
-    @Override
-    public ApplicationListener createApplicationListener() {
-	// ...
-
-        GwtVfxGlExtension.initialize();    // <-- Add this line.
-
-        return new MyApplicationListener();
-    }
-}
