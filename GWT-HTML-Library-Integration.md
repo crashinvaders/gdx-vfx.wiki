@@ -1,16 +1,16 @@
-The library uses extended set of OpenGL functions, that is not implemented for the official HTML/GWT LibGDX backend. In order to activate them for a GWT module, the specific method should be called prior any library usage.
+The library uses an extended set of OpenGL functions that are not yet implemented for all of the official HTML/GWT LibGDX backends. To activate them for a GWT module, the specific method should be called before any library usage.
 
 ### A. Add extra GWT dependencies
 
 Add to your GWT module's `build.gradle`:
 ```gradle
 dependencies {
-    implementation 'com.crashinvaders.vfx:gdx-vfx-core:0.4.3:sources'
-    implementation 'com.crashinvaders.vfx:gdx-vfx-gwt:0.4.3'
-    implementation 'com.crashinvaders.vfx:gdx-vfx-gwt:0.4.3:sources'
+    implementation 'com.crashinvaders.vfx:gdx-vfx-core:0.5.0:sources'
+    implementation 'com.crashinvaders.vfx:gdx-vfx-gwt:0.5.0'
+    implementation 'com.crashinvaders.vfx:gdx-vfx-gwt:0.5.0:sources'
 
     // Optional, in case you use "gdx-vfx-effects" module.
-    implementation 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.3:sources'
+    implementation 'com.crashinvaders.vfx:gdx-vfx-effects:0.5.0:sources'
 }
 ```
 
