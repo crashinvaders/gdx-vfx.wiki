@@ -1,4 +1,4 @@
-The most simple and basic library usage approach is illustrated below. Please read out all the comments along with code to get the better idea what and why happens.
+The most simple and basic library usage code is illustrated below. Please read out all the comments along with code to get a better idea of what and why happens. The source code of the example is [located here](https://github.com/crashinvaders/gdx-vfx/blob/master/demo/core/src/com/crashinvaders/vfx/demo/screens/example/VfxExample.java).
 
 ```java
 import com.badlogic.gdx.ApplicationAdapter;
@@ -11,7 +11,6 @@ import com.crashinvaders.vfx.VfxManager;
 import com.crashinvaders.vfx.effects.GaussianBlurEffect;
 
 public class VfxExample extends ApplicationAdapter {
-
     private ShapeRenderer shapeRenderer;
     private VfxManager vfxManager;
     private GaussianBlurEffect vfxEffect;
@@ -20,15 +19,14 @@ public class VfxExample extends ApplicationAdapter {
     public void create() {
         shapeRenderer = new ShapeRenderer();
 
-        // VfxManager is a manager for the effects.
+        // VfxManager is a host for the effects.
         // It captures rendering into internal off-screen buffer and applies a chain of defined effects.
-        // Off-screen buffers may have any pixel format, but for the better effect mixing
-        // it's recommended to use values with an alpha component (e.g. RGBA8888 or RGBA4444).
+        // Off-screen buffers may have any pixel format, for this example we will use RGBA8888.
         vfxManager = new VfxManager(Pixmap.Format.RGBA8888);
 
         // Create and add an effect.
         // VfxEffect derivative classes serve as controllers for the effects.
-        // They usually provide some public properties to configure and control the effects.
+        // They provide public properties to configure and control them.
         vfxEffect = new GaussianBlurEffect();
         vfxManager.addEffect(vfxEffect);
     }
@@ -53,9 +51,10 @@ public class VfxExample extends ApplicationAdapter {
         vfxManager.cleanUpBuffers();
 
         // Begin render to an off-screen buffer.
-        vfxManager.beginCapture();
+        vfxManager.beginInputCapture();
 
-        // Render some simple geometry.
+        // Here's where game render should happen.
+        // For demonstration purposes we just render some simple geometry.
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
         shapeRenderer.setColor(Color.PINK);
         shapeRenderer.rect(250f, 100f, 250f, 175f);
@@ -64,9 +63,10 @@ public class VfxExample extends ApplicationAdapter {
         shapeRenderer.end();
 
         // End render to an off-screen buffer.
-        vfxManager.endCapture();
+        vfxManager.endInputCapture();
 
-        // Perform effect chain processing.
+        // Apply the effects chain to the captured frame.
+        // In our case, only one effect (gaussian blur) will be applied.
         vfxManager.applyEffects();
 
         // Render result to the screen.
@@ -75,13 +75,13 @@ public class VfxExample extends ApplicationAdapter {
 
     @Override
     public void dispose() {
-        // Since VfxManager manages internal off-screen buffers,
-        // it should be disposed properly.
+        // Since VfxManager has internal frame buffers,
+        // it implements Disposable interface and thus should be utilized properly.
         vfxManager.dispose();
 
         // *** PLEASE NOTE ***
-        // VfxManager doesn't dispose attached VfxEffects
-        // on its own, you should do it manually!
+        // VfxManager doesn't dispose attached VfxEffects.
+        // This is your responsibility to manage their lifecycle.
         vfxEffect.dispose();
 
         shapeRenderer.dispose();
