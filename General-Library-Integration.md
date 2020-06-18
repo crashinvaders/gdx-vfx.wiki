@@ -1,4 +1,4 @@
-There are various ways the library can be included into the project. They have different pros and cons and sorted by the convenience.
+There are various ways the library can be included in the project. They have different pros and cons and are sorted in order of convenience.
 
 ### A. Maven dependency
 The library's stable releases are available through maven central repo.
@@ -15,8 +15,8 @@ allprojects {
 Add the dependencies:
 ```gradle
 dependencies {
-    api 'com.crashinvaders.vfx:gdx-vfx-core:0.4.3'
-    api 'com.crashinvaders.vfx:gdx-vfx-effects:0.4.3'    // Optional, if you need standard filter/effects.
+    api 'com.crashinvaders.vfx:gdx-vfx-core:0.5.0'
+    api 'com.crashinvaders.vfx:gdx-vfx-effects:0.5.0'    // Optional, if you need standard filter/effects.
 }
 ```
 	
